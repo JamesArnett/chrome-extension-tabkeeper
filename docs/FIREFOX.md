@@ -15,9 +15,11 @@ The root `manifest.json` remains the Chrome development manifest. `scripts/brows
 Firefox manifest without modifying that source. It supplies the stable add-on ID `tabkeeper@jamesarnett`, a
 desktop minimum version, and Mozilla's data-consent declaration. Do not change the ID after the first AMO upload.
 There is no runtime polyfill, bundler or third-party runtime dependency. `web-ext` is a pinned development tool;
-the package lock and npm override keep its dependency tree reproducible. `deepmerge` is pinned to 4.1.2 because
-the linter's 4.3.1 dependency is in the range affected by GHSA-gcqx-w48m-w2h4. Recheck and remove the override
-when Mozilla's toolchain adopts a safe compatible release.
+the package lock and npm overrides keep its dependency tree reproducible. `deepmerge` is pinned to 4.1.2 because
+the linter's 4.3.1 dependency is in the range affected by GHSA-gcqx-w48m-w2h4. Two scoped overrides bring in
+security fixes outside the versions requested by their parents. `cheerio-select` uses `css-what` 8.1.0 for
+selector parsing and `multimatch` uses `minimatch` 11.0.10 or later in the 11.x series for glob matching.
+Recheck each override when upgrading `web-ext` and remove it once the upstream dependency resolves safely.
 
 Firefox for Android is not supported: native tab-group APIs needed here are unavailable there. The manifest
 deliberately omits `gecko_android`, so AMO defaults to desktop-only availability. Keep Linux, macOS and Windows
